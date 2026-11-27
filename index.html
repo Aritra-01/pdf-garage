@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF Garage — Free PDF tools that never leave your browser</title>
-<meta name="description" content="Merge, split, compress, rotate, watermark, protect, unlock, number and convert PDFs. Every tool runs locally in your browser — no uploads, no sign-up, no limits.">
+<title>PDF Garage â€” Free PDF tools that never leave your browser</title>
+<meta name="description" content="Merge, split, compress, rotate, watermark, protect, unlock, number and convert PDFs. Every tool runs locally in your browser â€” no uploads, no sign-up, no limits.">
 <meta name="theme-color" content="#4f46e5">
-<meta property="og:title" content="PDF Garage — Free PDF tools, entirely in your browser">
-<meta property="og:description" content="11 PDF tools written in Rust and compiled to WebAssembly. Your files never leave your device.">
+<meta property="og:title" content="PDF Garage â€” Free PDF tools, entirely in your browser">
+<meta property="og:description" content="39 PDF tools written in Rust and compiled to WebAssembly. Your files never leave your device.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 8h8l5 5v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z' fill='white'/%3E%3Cpath d='M17 8v5h5' fill='none' stroke='%234f46e5' stroke-width='1.6'/%3E%3Cpath d='M11 17h9M11 20.5h6' stroke='%234f46e5' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
@@ -55,11 +55,11 @@
     <div class="wrap hero-inner">
       <p class="eyebrow">
         <span class="eyebrow-dot"></span>
-        <span id="tool-count-label">11 PDF tools</span> · written in Rust · 100% offline
+        <span id="tool-count-label">39 PDF tools</span> Â· written in Rust Â· 100% offline
       </p>
       <h1>Every PDF job.<br><span class="grad">One garage.</span></h1>
       <p class="hero-sub">
-        Merge, split, compress, rotate, watermark, protect and convert your PDFs —
+        Merge, split, compress, rotate, watermark, protect and convert your PDFs â€”
         with the whole engine compiled to WebAssembly. Your files are processed on
         your own device and are never uploaded anywhere.
       </p>
@@ -83,130 +83,13 @@
         <p>Pick a tool, drop a file, get your result. Everything happens in this tab.</p>
       </div>
 
-      <div class="tool-grid" id="tool-grid">
+      <div id="tool-groups"></div>
 
-        <button class="tool-card" data-tool="merge" type="button">
-          <span class="tool-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="9" rx="1.6"/><rect x="3" y="15" width="7" height="5" rx="1.6" opacity=".55"/><path d="M13 12h5m0 0-2.2-2.2M18 12l-2.2 2.2"/><rect x="19.5" y="8" width="1.5" height="8" rx=".7"/></svg>
-          </span>
-          <span class="tool-body">
-            <span class="tool-name">Merge PDF</span>
-            <span class="tool-desc">Combine several PDFs into one document, in the order you choose.</span>
-          </span>
-          <span class="tool-go" aria-hidden="true">→</span>
-        </button>
+      <noscript>
+        <p class="muted">PDF Garage needs JavaScript: the entire PDF engine runs in your browser.
+        Enable it, or use the source at github.com/Aritra-01/pdf-garage directly.</p>
+      </noscript>
 
-        <button class="tool-card" data-tool="split" type="button">
-          <span class="tool-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="1.6"/><path d="M13 8h4m0 0-2-2m2 2-2 2M13 16h4m0 0-2-2m2 2-2 2"/><rect x="19.5" y="6.5" width="1.5" height="3" rx=".7"/><rect x="19.5" y="14.5" width="1.5" height="3" rx=".7"/></svg>
-          </span>
-          <span class="tool-body">
-            <span class="tool-name">Split PDF</span>
-            <span class="tool-desc">Break a document into single pages or custom ranges, packed as a ZIP.</span>
-          </span>
-          <span class="tool-go" aria-hidden="true">→</span>
-        </button>
-
-        <button class="tool-card" data-tool="compress" type="button">
-          <span class="tool-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3v6m0 0 2.6-2.6M12 9 9.4 6.4"/><path d="M12 21v-6m0 0 2.6 2.6M12 15l-2.6 2.6"/><rect x="4.5" y="10.5" width="15" height="3" rx="1.5" opacity=".5"/></svg>
-          </span>
-          <span class="tool-body">
-            <span class="tool-name">Compress PDF</span>
-            <span class="tool-desc">Re-write streams and strip dead objects to shrink the file.</span>
-          </span>
-          <span class="tool-go" aria-hidden="true">→</span>
-        </button>
-
-        <button class="tool-card" data-tool="rotate" type="button">
-          <span class="tool-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 4v4.2h-4.2"/><rect x="9" y="9" width="6" height="6" rx="1.2" opacity=".5"/></svg>
-          </span>
-          <span class="tool-body">
-            <span class="tool-name">Rotate PDF</span>
-            <span class="tool-desc">Turn pages 90°, 180° or 270° — all pages or just the ones you pick.</span>
-          </span>
-          <span class="tool-go" aria-hidden="true">→</span>
-        </button>
-
-        <button class="tool-card" data-tool="watermark" type="button">
-          <span class="tool-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3.5s5 5.2 5 9a5 5 0 0 1-10 0c0-3.8 5-9 5-9z"/><path d="M9.6 13.2a2.6 2.6 0 0 0 2.6 2.6" opacity=".55"/></svg>
-          </span>
-          <span class="tool-body">
-            <span class="tool-name">Watermark</span>
-            <span class="tool-desc">Stamp your own text across pages with opacity, size and colour control.</span>
-          </span>
-          <span class="tool-go" aria-hidden="true">→</span>
-        </button>
-
-        <button class="tool-card" data-tool="page-numbers" type="button">
-          <span class="tool-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 8h7M8.5 11.5h7" opacity=".5"/><path d="M10 17.5h4"/></svg>
-          </span>
-          <span class="tool-body">
-            <span class="tool-name">Page numbers</span>
-            <span class="tool-desc">Add clean numbering with your own position, start value and format.</span>
-          </span>
-          <span class="tool-go" aria-hidden="true">→</span>
-        </button>
-
-        <button class="tool-card" data-tool="delete-pages" type="button">
-          <span class="tool-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M5 7.5h14"/><path d="M9.5 7.5V5.4c0-.8.6-1.4 1.4-1.4h2.2c.8 0 1.4.6 1.4 1.4v2.1"/><path d="M6.8 7.5 7.7 19c.1.8.7 1.4 1.5 1.4h5.6c.8 0 1.4-.6 1.5-1.4l.9-11.5"/><path d="M10.6 11v5.6M13.4 11v5.6" opacity=".5"/></svg>
-          </span>
-          <span class="tool-body">
-            <span class="tool-name">Delete pages</span>
-            <span class="tool-desc">Remove the pages you don't need — single numbers or whole ranges.</span>
-          </span>
-          <span class="tool-go" aria-hidden="true">→</span>
-        </button>
-
-        <button class="tool-card" data-tool="extract-text" type="button">
-          <span class="tool-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M9 4.5h6l4 4V19a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 19V6A1.5 1.5 0 0 1 9 4.5z" opacity=".55"/><path d="M11 12h6M11 15.5h6M11 8.5h2.5"/></svg>
-          </span>
-          <span class="tool-body">
-            <span class="tool-name">Extract text</span>
-            <span class="tool-desc">Pull the selectable text out of a PDF into a plain .txt file.</span>
-          </span>
-          <span class="tool-go" aria-hidden="true">→</span>
-        </button>
-
-        <button class="tool-card" data-tool="images-to-pdf" type="button">
-          <span class="tool-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="8.6" cy="9.6" r="1.6" opacity=".6"/><path d="M4.5 16.5 9 12l3.4 3.3 2.6-2.4 4.5 4.1"/></svg>
-          </span>
-          <span class="tool-body">
-            <span class="tool-name">Images to PDF</span>
-            <span class="tool-desc">Turn JPG and PNG photos into a tidy, page-sized PDF.</span>
-          </span>
-          <span class="tool-go" aria-hidden="true">→</span>
-        </button>
-
-        <button class="tool-card" data-tool="protect" type="button">
-          <span class="tool-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.3"/></svg>
-          </span>
-          <span class="tool-body">
-            <span class="tool-name">Protect PDF</span>
-            <span class="tool-desc">Lock the file with a password and control printing and copying.</span>
-          </span>
-          <span class="tool-go" aria-hidden="true">→</span>
-        </button>
-
-        <button class="tool-card" data-tool="unlock" type="button">
-          <span class="tool-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.4-2.1"/><circle cx="12" cy="15.5" r="1.3" opacity=".55"/></svg>
-          </span>
-          <span class="tool-body">
-            <span class="tool-name">Unlock PDF</span>
-            <span class="tool-desc">Decrypt a password-protected PDF you own and save it unlocked.</span>
-          </span>
-          <span class="tool-go" aria-hidden="true">→</span>
-        </button>
-
-      </div>
     </div>
   </section>
 
@@ -221,12 +104,12 @@
         <li class="step">
           <span class="step-num">01</span>
           <h3>Pick a tool</h3>
-          <p>Choose from eleven tools. Each one opens a workspace right on this page.</p>
+          <p>Choose from thirty-nine tools. Each one opens a workspace right on this page.</p>
         </li>
         <li class="step">
           <span class="step-num">02</span>
           <h3>Drop your file</h3>
-          <p>Drag it in or browse. Files are read straight into memory in your browser — nothing is sent over the network.</p>
+          <p>Drag it in or browse. Files are read straight into memory in your browser â€” nothing is sent over the network.</p>
         </li>
         <li class="step">
           <span class="step-num">03</span>
@@ -244,19 +127,19 @@
         <h2>Private by architecture,<br>not by promise</h2>
         <p class="muted">
           Most "free PDF" sites upload your document to a server, process it there and hope
-          you don't read the privacy policy. PDF Garage can't do that — there is no server.
+          you don't read the privacy policy. PDF Garage can't do that â€” there is no server.
           The entire PDF engine is compiled from Rust to WebAssembly and shipped to your
           browser, so the bytes never leave your machine.
         </p>
         <ul class="check-list">
           <li>No upload, no queue, no file-size meter</li>
           <li>Works offline once the page has loaded</li>
-          <li>Open source — read the engine yourself</li>
+          <li>Open source â€” read the engine yourself</li>
           <li>No account, no email, no tracking pixels</li>
         </ul>
       </div>
       <div class="why-panel">
-        <div class="panel-row"><span>Engine</span><strong>Rust → WebAssembly</strong></div>
+        <div class="panel-row"><span>Engine</span><strong>Rust â†’ WebAssembly</strong></div>
         <div class="panel-row"><span>PDF core</span><strong>lopdf</strong></div>
         <div class="panel-row"><span>Runs in</span><strong>Your browser tab</strong></div>
         <div class="panel-row"><span>Data sent</span><strong class="ok">Nothing</strong></div>
@@ -276,7 +159,7 @@
       <details class="faq">
         <summary>Are my files really not uploaded?</summary>
         <p>Correct. The page loads a WebAssembly module once, and every operation runs inside it
-        in your browser. You can confirm it yourself: open DevTools → Network, run a tool, and
+        in your browser. You can confirm it yourself: open DevTools â†’ Network, run a tool, and
         watch that no request carries your file.</p>
       </details>
 
@@ -290,7 +173,7 @@
         <summary>How does the password protection work?</summary>
         <p>Protect PDF applies the standard PDF security handler (RC4 128-bit, revision 3) with the
         permissions you choose. The password is used locally and is never stored or transmitted.
-        Note that permissions restrict well-behaved readers, not attackers — treat them as a
+        Note that permissions restrict well-behaved readers, not attackers â€” treat them as a
         deterrent, not as military-grade encryption.</p>
       </details>
 
@@ -314,7 +197,7 @@
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <span class="brand-name small">PDF <span>Garage</span></span>
-      <p class="muted small">Eleven PDF tools, one Rust engine, zero uploads.</p>
+      <p class="muted small">Thirty-nine PDF tools, one Rust engine, zero uploads.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <a href="#tools">Tools</a>
@@ -323,10 +206,10 @@
     </nav>
   </div>
   <div class="wrap footer-legal">
-    <span>© <span id="year">2026</span> PDF Garage</span>
-    <span class="sep">·</span>
+    <span>Â© <span id="year">2026</span> PDF Garage</span>
+    <span class="sep">Â·</span>
     <span>Built with Rust</span>
-    <span class="sep">·</span>
+    <span class="sep">Â·</span>
     <span id="version-label">v1.0.0</span>
   </div>
 </footer>
@@ -358,7 +241,7 @@
           <path d="M8 26v4.5A2.5 2.5 0 0 0 10.5 33h19A2.5 2.5 0 0 0 32 30.5V26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
         <p class="dz-title">Drop files here</p>
-        <p class="dz-sub">or <span class="dz-browse">browse</span> · <span id="dz-accept">PDF</span></p>
+        <p class="dz-sub">or <span class="dz-browse">browse</span> Â· <span id="dz-accept">PDF</span></p>
       </div>
     </div>
 
@@ -393,7 +276,7 @@
   <div class="sheet-foot">
     <span class="lockline">
       <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-      Processed in this tab — nothing is uploaded
+      Processed in this tab â€” nothing is uploaded
     </span>
   </div>
 </dialog>

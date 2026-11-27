@@ -13,7 +13,7 @@ pub type Res<T> = Result<T, String>;
 
 /// Build an object id with generation 0.
 #[inline]
-fn oid(number: u32) -> ObjectId {
+pub(crate) fn oid(number: u32) -> ObjectId {
     (number, 0)
 }
 
@@ -34,18 +34,18 @@ pub fn open(bytes: &[u8]) -> Res<Document> {
     Ok(doc)
 }
 
-fn save(doc: &mut Document) -> Res<Vec<u8>> {
+pub(crate) fn save(doc: &mut Document) -> Res<Vec<u8>> {
     let mut out = Vec::new();
     doc.save_to(&mut out)
         .map_err(|e| format!("Could not write PDF: {e}"))?;
     Ok(out)
 }
 
-fn page_numbers_of(doc: &Document) -> Vec<u32> {
+pub(crate) fn page_numbers_of(doc: &Document) -> Vec<u32> {
     doc.get_pages().keys().copied().collect()
 }
 
-fn page_id(doc: &Document, number: u32) -> Res<ObjectId> {
+pub(crate) fn page_id(doc: &Document, number: u32) -> Res<ObjectId> {
     doc.get_pages()
         .get(&number)
         .copied()
@@ -74,7 +74,7 @@ fn inherited(doc: &Document, start: ObjectId, key: &[u8]) -> Option<Object> {
 }
 
 /// Effective `/Resources` dictionary for a page (own or inherited).
-fn effective_resources(doc: &Document, page: ObjectId) -> Dictionary {
+pub(crate) fn effective_resources(doc: &Document, page: ObjectId) -> Dictionary {
     match inherited(doc, page, b"Resources") {
         Some(Object::Dictionary(d)) => d,
         Some(Object::Reference(id)) => doc
@@ -86,7 +86,7 @@ fn effective_resources(doc: &Document, page: ObjectId) -> Dictionary {
 }
 
 /// Read the page's media box, falling back to US Letter.
-fn media_box(doc: &Document, page: ObjectId) -> [f64; 4] {
+pub(crate) fn media_box(doc: &Document, page: ObjectId) -> [f64; 4] {
     if let Some(Object::Array(arr)) = inherited(doc, page, b"MediaBox") {
         let nums: Vec<f64> = arr
             .iter()
@@ -104,7 +104,7 @@ fn media_box(doc: &Document, page: ObjectId) -> [f64; 4] {
 }
 
 /// Make sure the page has a locally-defined font resource, returning its name.
-fn ensure_font(doc: &mut Document, page: ObjectId, font_name: &str) -> Res<()> {
+pub(crate) fn ensure_font(doc: &mut Document, page: ObjectId, font_name: &str) -> Res<()> {
     let mut font_dict = Dictionary::new();
     font_dict.set("Type", "Font");
     font_dict.set("Subtype", "Type1");
@@ -130,7 +130,7 @@ fn ensure_font(doc: &mut Document, page: ObjectId, font_name: &str) -> Res<()> {
 }
 
 /// Make sure the page has a locally-defined graphics state for transparency.
-fn ensure_graphics_state(doc: &mut Document, page: ObjectId, name: &str, alpha: f64) -> Res<()> {
+pub(crate) fn ensure_graphics_state(doc: &mut Document, page: ObjectId, name: &str, alpha: f64) -> Res<()> {
     let mut gs = Dictionary::new();
     gs.set("Type", "ExtGState");
     gs.set("ca", Object::Real(alpha as f32));
@@ -155,7 +155,7 @@ fn ensure_graphics_state(doc: &mut Document, page: ObjectId, name: &str, alpha: 
 }
 
 /// Prepend a content stream to a page rather than replacing the existing one.
-fn prepend_content(doc: &mut Document, page: ObjectId, prefix: Vec<u8>) -> Res<()> {
+pub(crate) fn prepend_content(doc: &mut Document, page: ObjectId, prefix: Vec<u8>) -> Res<()> {
     let existing = doc.get_page_content(page);
     let mut combined = Vec::with_capacity(prefix.len() + existing.len() + 2);
     combined.extend_from_slice(&prefix);
@@ -173,7 +173,7 @@ fn prepend_content(doc: &mut Document, page: ObjectId, prefix: Vec<u8>) -> Res<(
 }
 
 /// Escape text for a PDF literal string in the WinAnsi encoding.
-fn escape_text(input: &str) -> String {
+pub(crate) fn escape_text(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for ch in input.chars() {
         match ch {
@@ -687,7 +687,7 @@ pub fn delete_pages(bytes: &[u8], pages: &[u32]) -> Res<Vec<u8>> {
         .filter(|n| !valid.contains(n))
         .collect();
     if remaining.is_empty() {
-        return Err("You cannot delete every page — keep at least one.".to_string());
+        return Err("You cannot delete every page â€” keep at least one.".to_string());
     }
 
     doc.delete_pages(&valid);
@@ -1050,7 +1050,7 @@ pub fn protect(bytes: &[u8], password: &str, allow_printing: bool, allow_copying
         REVISION,
     );
 
-    crate::security::encrypt(&mut doc, password, permissions, REVISION, KEY_LEN)?;
+    crate::security::encrypt(&mut doc, password, password, permissions, REVISION, KEY_LEN)?;
 
     save(&mut doc)
 }
@@ -1059,10 +1059,10 @@ pub fn protect(bytes: &[u8], password: &str, allow_printing: bool, allow_copying
 const REVISION: i64 = 3;
 const KEY_LEN: usize = 16;
 
-/// Blank out the trailer's `/Encrypt … R` reference in place.
+/// Blank out the trailer's `/Encrypt â€¦ R` reference in place.
 ///
 /// The bytes are replaced with spaces rather than removed so that every byte
-/// offset in the file — and therefore the cross-reference table — stays valid.
+/// offset in the file â€” and therefore the cross-reference table â€” stays valid.
 /// Without this, a parser refuses to materialise the objects of an encrypted
 /// document, and there is nothing left to decrypt.
 fn strip_encrypt_reference(bytes: &[u8]) -> Option<Vec<u8>> {

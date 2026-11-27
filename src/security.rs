@@ -258,9 +258,15 @@ fn apply_to_all(doc: &mut Document, key: &[u8]) {
 /// Apply the standard security handler to an unencrypted document.
 ///
 /// The trailer must already carry the `/ID` this file will be saved with.
+/// Apply the standard security handler to an unencrypted document.
+///
+/// `user_password` is what a reader must type to open the file; an empty value
+/// means "opens freely, but the permissions below still apply".
+/// The trailer must already carry the `/ID` this file will be saved with.
 pub fn encrypt(
     doc: &mut Document,
-    password: &str,
+    user_password: &str,
+    owner_password: &str,
     permissions: u32,
     revision: i64,
     key_len: usize,
@@ -276,8 +282,8 @@ pub fn encrypt(
         .filter(|bytes| !bytes.is_empty())
         .ok_or_else(|| "This PDF has no file identifier to encrypt against.".to_string())?;
 
-    let user_padded = pad_password(password.as_bytes());
-    let owner_padded = user_padded; // the owner password mirrors the user password
+    let user_padded = pad_password(user_password.as_bytes());
+    let owner_padded = pad_password(owner_password.as_bytes());
 
     let owner = owner_value(&owner_padded, &user_padded, key_len, revision);
     let key = file_key(&user_padded, &owner, permissions as i32, &file_id, key_len, revision);

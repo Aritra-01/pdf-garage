@@ -1,11 +1,11 @@
 # PDF Garage
 
-**Eleven PDF tools, one Rust engine, zero uploads.**
+**39 PDF tools, one Rust engine, zero uploads.**
 
-PDF Garage is a complete PDF toolkit whose entire processing engine is written in
-Rust and compiled to WebAssembly. Every operation — merging, splitting, compressing,
-encrypting — happens inside your browser tab. There is no backend, no upload
-endpoint, and no file ever leaves your machine.
+PDF Garage is a PDF toolkit whose entire processing engine is written in Rust and
+compiled to WebAssembly. Every operation — merging, splitting, compressing,
+encrypting, imposing — happens inside your browser tab. There is no backend, no
+upload endpoint, and no file ever leaves your machine.
 
 **Live:** https://aritra-01.github.io/pdf-garage/
 
@@ -13,132 +13,218 @@ endpoint, and no file ever leaves your machine.
 
 ## Tools
 
+### Organise pages
 | Tool | What it does |
 | --- | --- |
-| **Merge PDF** | Combine two or more PDFs into one document, in the order you arrange them. |
+| **Merge PDF** | Combine PDFs into one document, in the order you arrange them. |
 | **Split PDF** | Break a document into single pages or custom ranges, delivered as a ZIP. |
-| **Compress PDF** | Re-encode every stream at maximum deflate and drop objects unreachable from the catalog. |
-| **Rotate PDF** | Rotate all pages, or just the ones you list, by 90°, 180° or 270°. |
-| **Watermark** | Stamp text across pages with control over size, opacity, colour, angle and tiling. |
-| **Page numbers** | Number pages at any corner or centre, with a custom start value and format. |
+| **Divide pages** | Cut a document into equal chunks of N pages each. |
+| **Extract pages** | Keep only the pages you list, in the order you list them. |
 | **Delete pages** | Remove individual pages or ranges; refuses to empty the document. |
-| **Extract text** | Pull the selectable text out of a PDF into a plain `.txt` file. |
-| **Images to PDF** | Turn JPG and PNG files into an A4, US Letter or image-sized PDF. |
-| **Protect PDF** | Encrypt with a password (RC4 128-bit, revision 3) and set print/copy permissions. |
-| **Unlock PDF** | Decrypt a document you own, accepting either the user or the owner password. |
+| **Organise pages** | Rewrite the page order with a list such as `3,1,2`. |
+| **Reverse pages** | Flip the document so the last page comes first. |
+| **Interleave PDFs** | Weave two documents together: A1, B1, A2, B2, … |
+| **N-up sheets** | Place 2, 4, 6 or 9 pages on each sheet. |
+| **Booklet** | Imposition for printing double-sided and folding in half. |
+| **Add blank pages** | Insert empty pages at the start or the end. |
+| **Remove blank pages** | Drop pages with nothing visible on them. |
+
+### Rotate & crop
+| Tool | What it does |
+| --- | --- |
+| **Rotate PDF** | Rotate all pages, or just the ones you list, by 90°, 180° or 270°. |
+| **Crop PDF** | Trim a uniform margin off every page. |
+
+### Optimise & repair
+| Tool | What it does |
+| --- | --- |
+| **Compress PDF** | Re-encode streams at maximum deflate and drop unreachable objects. |
+| **Repair PDF** | Flatten the page tree and rewrite the cross-reference data. |
+
+### Create a PDF
+| Tool | What it does |
+| --- | --- |
+| **Images to PDF** | Turn JPG and PNG files into an A4, Letter or image-sized PDF. |
+| **Text to PDF** | Typeset a plain `.txt` file into a paginated A4 document. |
+| **Markdown to PDF** | Render headings, lists, quotes and code blocks as a real PDF. |
+
+### Extract & convert
+| Tool | What it does |
+| --- | --- |
+| **Extract text** | Pull the selectable text out into a `.txt` file. |
+| **PDF to Markdown** | Convert each page's text into a markdown document. |
+| **PDF to JSON** | Export page count, sizes and text as structured JSON. |
+| **Page dimensions** | Report the size and orientation of every page. |
+
+### Brand & annotate
+| Tool | What it does |
+| --- | --- |
+| **Watermark** | Stamp text with control over size, opacity, colour, angle and tiling. |
+| **Page numbers** | Number pages at any corner or centre, with a custom start and format. |
+| **Headers & footers** | Six text slots with `{page}` and `{total}` placeholders. |
+| **Add a stamp** | Place one short label — APPROVED, DRAFT, PAID — on every page. |
+| **Background colour** | Fill the page behind the content. |
+| **Page labels** | Set viewer numbering: 1,2,3 or i,ii,iii or A,B,C. |
+
+### Secure & private
+| Tool | What it does |
+| --- | --- |
+| **Protect PDF** | Require a password to open, and set print/copy permissions. |
+| **Unlock PDF** | Decrypt a document you own, accepting user or owner password. |
+| **Change permissions** | Allow or block printing and copying without an open password. |
+| **Remove restrictions** | Strip permission limits from a file that opens freely. |
+| **Sanitise PDF** | Remove metadata, annotations, embedded files and scripts. |
+| **Remove annotations** | Delete comments, highlights, links and form annotations. |
+
+### Metadata
+| Tool | What it does |
+| --- | --- |
+| **View metadata** | Read the document properties as JSON. |
+| **Edit metadata** | Set title, author, subject, keywords, creator and producer. |
+| **Remove metadata** | Clear every property, including the XMP block. |
+| **Timestamp** | Set the creation and modification dates. |
 
 ---
 
 ## How it works
 
 ```
-index.html          page shell, tool cards, workspace dialog
-assets/app.js       UI: file handling, options, download wiring
+index.html          page shell and workspace dialog
+assets/app.js       tool catalogue, file handling, options, downloads
 assets/style.css    design system
-src/lib.rs          wasm-bindgen surface: one `run(tool, files, options)` entry point
-src/engine.rs       every PDF operation
+src/lib.rs          wasm-bindgen surface: one `run(tool, files, options)` entry
+src/engine.rs       merge, split, compress, rotate, watermark, numbering, text
+src/tools.rs        page structure, metadata, stamping, sanitising, text conversion
 src/security.rs     PDF standard security handler (RC4, revisions 2 and 3)
-src/zip.rs          minimal STORE-method ZIP writer, used by Split
+src/zip.rs          minimal STORE-method ZIP writer, used by Split and Divide
 pkg/                generated by wasm-bindgen — committed so the site is static
-test/               Node harness that drives the real .wasm build
+test/               Node harnesses that drive the real .wasm build
 ```
 
-The browser loads a single WebAssembly module (~2 MB, lazy-loaded on idle). A
-JavaScript call marshals the chosen files into wasm memory as `Uint8Array`s; Rust
-does all the work and hands back the result bytes, which are turned into a Blob and
-downloaded.
+The browser loads one WebAssembly module (~2.1 MB, lazily on idle). JavaScript
+marshals the chosen files into wasm memory as `Uint8Array`s; Rust does the work
+and hands back result bytes, which become a Blob and download.
 
-### Notes on the PDF engine
+### Notes on the engine
 
 * Parsing and serialising use [`lopdf`](https://crates.io/crates/lopdf).
+* Multi-page imposition (`n-up`, booklet) is done with **form XObjects** built
+  from each source page's own content stream and resources, so the original
+  fonts and images carry over without being re-encoded.
 * The security handler is implemented from scratch in `src/security.rs`
   (ISO 32000-1 §7.6.3, Algorithms 2–7). `lopdf`'s own encrypt path writes a `/P`
   value that disagrees with the one it uses to derive `/U`, so files it produces
   cannot be reopened; deriving the dictionary here keeps output internally
   consistent and readable by Acrobat, Preview, pdf.js and qpdf.
-* Because a parser will not materialise the object graph of an encrypted document,
-  unlocking blanks out the trailer's `/Encrypt` reference **in place** (replacing
-  those bytes with spaces keeps every cross-reference offset valid), re-parses the
-  file, and then decrypts the objects directly.
+* A parser will not materialise the object graph of an encrypted document, so
+  unlocking blanks the trailer's `/Encrypt` reference **in place** — replacing
+  those bytes with spaces keeps every cross-reference offset valid — re-parses,
+  then decrypts each object with its derived key.
+* Page reordering operates on **object ids**, never on page numbers, because
+  numbers shift the moment anything is deleted.
 
 ---
 
 ## Build from source
 
-Requirements: [Rust](https://rustup.rs) (1.75+) and the `wasm-bindgen` CLI matching
-the crate version (`0.2.100`).
+Requirements: [Rust](https://rustup.rs) (1.75+) and the `wasm-bindgen` CLI
+matching the crate version (`0.2.100`).
 
 ```bash
 rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.100
 
-# macOS / Linux
-./build.sh
-
-# Windows
-./build.ps1
+./build.sh          # macOS / Linux
+./build.ps1         # Windows
 ```
-
-`build.sh` / `build.ps1` compile the crate for `wasm32-unknown-unknown` in release
-mode and emit the JS bindings plus `.wasm` into `pkg/`.
 
 ### Run locally
 
-The site uses ES modules and `WebAssembly.instantiateStreaming`, so it needs to be
-served over HTTP rather than opened as a file:
+The site uses ES modules and `WebAssembly.instantiateStreaming`, so serve it
+over HTTP rather than opening the file:
 
 ```bash
 python -m http.server 8080
-# then open http://localhost:8080
+# open http://localhost:8080
 ```
 
 ### Test
 
-`test/engine.test.mjs` loads the real WebAssembly build in Node and exercises every
-tool against generated fixtures, including multi-page PDFs, a synthesised PNG, and a
-full protect → unlock round-trip.
+Three harnesses, all driving the real build:
 
 ```bash
-node test/engine.test.mjs
+node test/engine.test.mjs      # core tools: merge, split, protect, unlock, …
+node test/tools.test.mjs       # page structure, metadata, stamping, text
+node test/catalogue.test.mjs   # UI catalogue ↔ Rust dispatch cross-check
 ```
 
 ```
-40 passed, 0 failed
+engine.test.mjs     40 passed, 0 failed
+tools.test.mjs      54 passed, 0 failed
+catalogue.test.mjs  39 tools, all wired in Rust and JS
 ```
 
 ---
 
 ## Deploy
 
-The site is fully static, so any static host works. For GitHub Pages:
+Fully static, so any host works. For GitHub Pages:
 
-1. Push this repository to GitHub.
-2. **Settings → Pages → Source: Deploy from a branch**, pick your default branch
+1. **Settings → Pages → Source: Deploy from a branch**, default branch
    (`master` here), folder `/ (root)`.
-3. The site appears at `https://<user>.github.io/<repo>/`.
+2. The site appears at `https://<user>.github.io/<repo>/`.
 
 No build step is needed on the host because `pkg/` is committed.
 
 ---
 
-## Limitations
+## What is *not* here
 
-Worth knowing before you rely on it:
+The reference catalogue this was measured against lists **132 tools**. 39 are
+implemented. The remainder are genuinely blocked by dependencies a browser-only
+WASM build cannot reasonably carry — listed here so nobody assumes they exist:
 
-* **Encryption is RC4 128-bit (revision 3), not AES-256.** That is the strongest
-  scheme the standard handler in this repo implements. It defeats casual opening;
-  it is not a substitute for a modern encrypted archive.
-* **Permissions are advisory.** Print/copy flags restrict well-behaved readers, not
-  someone determined to extract the content.
-* **Unlock supports revisions 2 and 3.** PDFs using AES (revision 4+) report a clear
-  error rather than producing garbage.
-* **Text extraction needs real text.** Scanned documents are images of pages; there
-  is nothing to extract without OCR, which is not included.
-* **No rasterising.** There is no PDF → image or PDF → Word conversion, because
-  both need a rendering engine that would add many megabytes to the wasm module.
-* **Compression is structural.** It re-encodes streams and prunes dead objects; it
-  does not downsample embedded images, so photo-heavy scans shrink less than
-  text-heavy documents.
+* **A page rasteriser** (≈18 tools: `pdf-to-jpg`, `pdf-to-png`, `pdf-to-tiff`,
+  `pdf-to-svg`, `rasterize-pdf`, `pdf-reader`, `invert-colors`,
+  `pdf-to-greyscale`, `flatten-pdf`, `font-to-outline`, `vector-extractor`, …).
+  Turning PDF content into pixels needs a full PDF rendering engine, which is
+  several megabytes of compiled code on its own.
+* **OCR** (`ocr-pdf`). Recognising text in scans needs a trained model shipped to
+  the browser.
+* **Office, ebook and image-container import** (≈11: `word-to-pdf`,
+  `excel-to-pdf`, `pptx-to-pdf`, `epub-to-pdf`, `mobi-to-pdf`, `djvu-to-pdf`,
+  `psd-to-pdf`, `xps-to-pdf`, `rtf-to-pdf`, `cbz-to-pdf`, `heic-to-pdf`). Each
+  needs its own format parser; several need a layout engine.
+* **ML-ish heuristics** (≈7: `ai-pdf-reflower`, `pdf-two-column-reflower`,
+  `global-invoice-parser`, `smart-data-redactor`, `citation-linker`,
+  `bookmarks-auto-generator`, `extract-tables`). These need models, and I would
+  not ship them without a measured accuracy figure.
+* **Certificate and signature infrastructure** (≈5: `sign-pdf`,
+  `digital-sign-pdf`, `cert-cryptor`, `validate-signature`,
+  `pdf-signature-anchor-helper`). Real signing needs X.509 handling and a trust
+  store; faking it would be worse than omitting it.
+* **A full interactive editor or forms runtime** (≈7: `edit-pdf`,
+  `form-creator`, `form-filler`, `form-logic-designer`, `pdf-scratchpad-canvas`,
+  `ocg-manager`, `annotation-exporter`).
+
+Some of the rest are straightforward and simply not built yet — `posterize-pdf`,
+`grid-combine`, `overlay-pdf`, `pdf-page-resizer-uniform`, `fix-page-size`,
+`linearize-pdf`, `compare-pdfs` (text-level). Ask and they can be next.
+
+### Known limitations of what *is* here
+
+* Encryption is **RC4 128-bit (revision 3)**, not AES-256. It stops casual
+  opening; it is not a modern encrypted archive.
+* Permissions are **advisory** — they restrict well-behaved readers, not someone
+  determined to extract the content.
+* Unlock supports revisions 2 and 3. AES files report a clear error rather than
+  producing garbage.
+* Text extraction and the markdown/JSON exports need **real text**. Scanned
+  documents are images of pages; there is nothing to read without OCR.
+* Compression is structural: it re-encodes streams and prunes dead objects, but
+  does not downsample embedded images.
+* The markdown renderer covers headings, lists, quotes, code blocks and
+  paragraphs. It does not do tables, images, links or nested lists.
 
 ---
 

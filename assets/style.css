@@ -340,6 +340,27 @@ code {
    Tool grid
    ========================================================================== */
 
+.tool-group + .tool-group { margin-top: clamp(2.2rem, 4vw, 3.2rem); }
+
+.group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+.group-head h3 {
+  font-size: 1.06rem;
+  letter-spacing: -0.014em;
+  font-weight: 700;
+}
+.group-head p {
+  font-size: 0.865rem;
+  color: var(--muted);
+}
+
 .tool-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
