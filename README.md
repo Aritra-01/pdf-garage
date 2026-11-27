@@ -7,7 +7,7 @@ Rust and compiled to WebAssembly. Every operation — merging, splitting, compre
 encrypting — happens inside your browser tab. There is no backend, no upload
 endpoint, and no file ever leaves your machine.
 
-Live site: deploy it yourself from this repo (see [Deploy](#deploy)).
+**Live:** https://aritra-01.github.io/pdf-garage/
 
 ---
 
@@ -113,7 +113,8 @@ node test/engine.test.mjs
 The site is fully static, so any static host works. For GitHub Pages:
 
 1. Push this repository to GitHub.
-2. **Settings → Pages → Source: Deploy from a branch**, branch `main`, folder `/ (root)`.
+2. **Settings → Pages → Source: Deploy from a branch**, pick your default branch
+   (`master` here), folder `/ (root)`.
 3. The site appears at `https://<user>.github.io/<repo>/`.
 
 No build step is needed on the host because `pkg/` is committed.
